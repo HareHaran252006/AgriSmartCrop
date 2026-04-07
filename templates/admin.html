@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 26px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #1b5e20;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f1f1f1;
+        }
+
+        .back {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back a {
+            text-decoration: none;
+            background: #1b5e20;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        .back a:hover {
+            background: #0d3b12;
+        }
+    </style>
+</head>
+<body>
+
+<header>👨‍🌾 Admin Dashboard</header>
+
+<div class="container">
+    <div class="card">
+        <h2>All Crop Activities</h2>
+
+        <table>
+            <tr>
+                <th>Crop</th>
+                <th>Soil</th>
+                <th>Season</th>
+                <th>Activity</th>
+                <th>Time</th>
+            </tr>
+
+            {% for d in data %}
+            <tr>
+                <td>{{d[0]}}</td>
+                <td>{{d[1]}}</td>
+                <td>{{d[2]}}</td>
+                <td>{{d[3]}}</td>
+                <td>{{d[4]}}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+
+    <div class="back">
+        <a href="/">⬅ Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>
